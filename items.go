@@ -15,7 +15,7 @@ func Handler() http.Handler {
 			if err != nil || n < 0 || n > 100 {
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusBadRequest)
-				fmt.Fprintln(w, `{"error":"invalid page size"}`)
+				fmt.Fprintln(w, `{"error":"invalid page size! must be less than 100"}`)
 				return
 			}
 			if n != 0 {
