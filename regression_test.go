@@ -9,7 +9,7 @@ import (
 func TestNegativePageSize(t *testing.T) {
 	w := httptest.NewRecorder()
 	Handler().ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/items?page_size=-1", nil))
-	if w.Code != http.StatusBadRequest || w.Body.String() != `{"error":"page size must be a whole number from 0 to 100"}`+"\n" {
+	if w.Code != http.StatusBadRequest || w.Body.String() != `{"error":"page size must be a whole number from 0 to 50"}`+"\n" {
 		t.Errorf("negative page size: %d %q", w.Code, w.Body.String())
 	}
 }
