@@ -13,7 +13,7 @@ func TestPageSizeLimit(t *testing.T) {
 		body   string
 	}{
 		{"100", http.StatusOK, "100"},
-		{"101", http.StatusBadRequest, `{"error":"page size must be a whole number from 0 to 101"}` + "\n"},
+		{"101", http.StatusBadRequest, `{"error":"page size must be a whole number from 0 to 100"}` + "\n"},
 	} {
 		t.Run(tc.query, func(t *testing.T) {
 			w := httptest.NewRecorder()
