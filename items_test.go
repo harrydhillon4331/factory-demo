@@ -12,7 +12,7 @@ func TestPageSize(t *testing.T) {
 		body   string
 	}{
 		{"", 200, "20"}, {"?page_size=0", 200, "20"}, {"?page_size=7", 200, "7"},
-		{"?page_size=abc", 400, `{"error":"invalid page size! must be less than 100"}` + "\n"}, {"?page_size=", 400, `{"error":"invalid page size! must be less than 100"}` + "\n"},
+		{"?page_size=abc", 400, `{"error":"page size must be a whole number from 0 to 101"}` + "\n"}, {"?page_size=", 400, `{"error":"page size must be a whole number from 0 to 101"}` + "\n"},
 	} {
 		w := httptest.NewRecorder()
 		Handler().ServeHTTP(w, httptest.NewRequest("GET", "/items"+tc.query, nil))

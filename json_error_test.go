@@ -22,7 +22,7 @@ func TestInvalidPageSizeJSON(t *testing.T) {
 			if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
 				t.Fatalf("invalid JSON: %v", err)
 			}
-			if len(body) != 1 || body["error"] != "invalid page size! must be less than 100" {
+			if len(body) != 1 || body["error"] != "page size must be a whole number from 0 to 101" {
 				t.Errorf("body = %#v", body)
 			}
 		})
@@ -38,7 +38,19 @@ func TestPageSizeErrorMessage(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
 		t.Fatal(err)
 	}
-	if body.Error != "invalid page size! must be less than 100" {
+	if body.Error != "page size must be a whole number from 0 to 101" {
 		t.Errorf("error = %q", body.Error)
+	}
+}
+
+func TestPageSizeErrorMessageForNonInteger(t *testing.T) {
+	w := httptest.NewRecorder()
+	Handler().ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/items?page_size=1.5", nil))
+	var body map[string]string
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	if body["error"] != "page size must be a whole number from 0 to 101" {
+		t.Errorf("error = %q", body["error"])
 	}
 }
