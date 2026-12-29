@@ -12,7 +12,7 @@ func Handler() http.Handler {
 		size := 20
 		if r.URL.Query().Has("page_size") {
 			n, err := strconv.Atoi(r.URL.Query().Get("page_size"))
-			if err != nil || n < 0 || n > 100 {
+			if err != nil || n < 0 || n > 50 {
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusBadRequest)
 				fmt.Fprintln(w, `{"error":"page size must be a whole number from 0 to 50"}`)
