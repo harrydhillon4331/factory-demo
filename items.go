@@ -12,7 +12,7 @@ func Handler() http.Handler {
 		size := 20
 		if r.URL.Query().Has("page_size") {
 			n, err := strconv.Atoi(r.URL.Query().Get("page_size"))
-			if err != nil {
+			if err != nil || n < 0 {
 				http.Error(w, "invalid page size", http.StatusBadRequest)
 				return
 			}
