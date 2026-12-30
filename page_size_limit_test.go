@@ -16,7 +16,11 @@ func TestPageSizeLimit(t *testing.T) {
 		status int
 		body   string
 	}{
-		{"100", http.StatusOK, "100"},
+		{"75", http.StatusOK, "75"},
+		{"76", http.StatusOK, "76"},
+		{"80", http.StatusOK, "80"},
+		{"81", http.StatusBadRequest, "invalid page size\n"},
+		{"100", http.StatusBadRequest, "invalid page size\n"},
 		{"101", http.StatusBadRequest, "invalid page size\n"},
 	} {
 		t.Run(tc.query, func(t *testing.T) {
@@ -38,9 +42,9 @@ func TestConfiguredPageSizeLimit(t *testing.T) {
 		{"small zero", "10", "?page_size=0", "10", http.StatusOK},
 		{"small limit", "10", "?page_size=11", "invalid page size\n", http.StatusBadRequest},
 		{"large limit", "150", "?page_size=150", "150", http.StatusOK},
-		{"invalid", "abc", "?page_size=101", "invalid page size\n", http.StatusBadRequest},
-		{"zero", "0", "?page_size=100", "100", http.StatusOK},
-		{"negative", "-1", "?page_size=100", "100", http.StatusOK},
+		{"invalid", "abc", "?page_size=81", "invalid page size\n", http.StatusBadRequest},
+		{"zero", "0", "?page_size=80", "80", http.StatusOK},
+		{"negative", "-1", "?page_size=81", "invalid page size\n", http.StatusBadRequest},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Setenv("MAX_PAGE_SIZE", tc.value)
@@ -80,7 +84,7 @@ func TestPageSizeLimitWarning(t *testing.T) {
 			output.Reset()
 			Handler()
 			got := output.String()
-			if tc.warning && (!strings.Contains(got, "warning") || !strings.Contains(got, "MAX_PAGE_SIZE") || !strings.Contains(got, "100")) {
+			if tc.warning && (!strings.Contains(got, "warning") || !strings.Contains(got, "MAX_PAGE_SIZE") || !strings.Contains(got, "80")) {
 				t.Errorf("expected warning about MAX_PAGE_SIZE and fallback, got %q", got)
 			}
 			if !tc.warning && got != "" {
