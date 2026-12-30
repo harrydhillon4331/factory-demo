@@ -13,7 +13,9 @@ func TestPageSizeLimit(t *testing.T) {
 		body   string
 	}{
 		{"75", http.StatusOK, "75"},
-		{"76", http.StatusBadRequest, "invalid page size\n"},
+		{"76", http.StatusOK, "76"},
+		{"80", http.StatusOK, "80"},
+		{"81", http.StatusBadRequest, "invalid page size\n"},
 		{"100", http.StatusBadRequest, "invalid page size\n"},
 		{"101", http.StatusBadRequest, "invalid page size\n"},
 	} {
