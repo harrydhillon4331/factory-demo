@@ -2,17 +2,32 @@ package demo
 
 import (
 	"fmt"
+	"log"
 	"net/http"
+	"os"
 	"strconv"
 )
 
 func Handler() http.Handler {
+	limit := 80
+	if value, set := os.LookupEnv("MAX_PAGE_SIZE"); set {
+		n, err := strconv.Atoi(value)
+		if err != nil || n < 1 {
+			log.Printf("warning: invalid MAX_PAGE_SIZE %q; using 80", value)
+		} else {
+			limit = n
+		}
+	}
+	defaultSize := 20
+	if limit < defaultSize {
+		defaultSize = limit
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /items", func(w http.ResponseWriter, r *http.Request) {
-		size := 20
+		size := defaultSize
 		if r.URL.Query().Has("page_size") {
 			n, err := strconv.Atoi(r.URL.Query().Get("page_size"))
-			if err != nil || n < 0 || n > 80 {
+			if err != nil || n < 0 || n > limit {
 				http.Error(w, "invalid page size", http.StatusBadRequest)
 				return
 			}
