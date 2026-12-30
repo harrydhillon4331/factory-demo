@@ -2,15 +2,21 @@ package demo
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 	"strconv"
 )
 
 func Handler() http.Handler {
-	limit, err := strconv.Atoi(os.Getenv("MAX_PAGE_SIZE"))
-	if err != nil || limit < 1 {
-		limit = 100
+	limit := 100
+	if value, set := os.LookupEnv("MAX_PAGE_SIZE"); set {
+		n, err := strconv.Atoi(value)
+		if err != nil || n < 1 {
+			log.Printf("warning: invalid MAX_PAGE_SIZE %q; using 100", value)
+		} else {
+			limit = n
+		}
 	}
 	defaultSize := 20
 	if limit < defaultSize {
