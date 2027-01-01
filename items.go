@@ -23,6 +23,9 @@ func Handler() http.Handler {
 		defaultSize = limit
 	}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, "ok")
+	})
 	mux.HandleFunc("GET /items", func(w http.ResponseWriter, r *http.Request) {
 		size := defaultSize
 		if r.URL.Query().Has("page_size") {
