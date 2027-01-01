@@ -9,12 +9,12 @@ import (
 )
 
 func Handler() http.Handler {
-	limit := 100
+	limit := 90
 	if value, set := os.LookupEnv("MAX_PAGE_SIZE"); set {
 		n, err := strconv.Atoi(value)
 		if err != nil || n < 1 {
-			log.Printf("warning: invalid MAX_PAGE_SIZE %q; using 100", value)
-		} else {
+			log.Printf("warning: invalid MAX_PAGE_SIZE %q; using 90", value)
+		} else if n < limit {
 			limit = n
 		}
 	}
